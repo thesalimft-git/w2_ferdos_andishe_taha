@@ -16,7 +16,6 @@ export interface RestaurantType {
 }
 
 
-
 export default function HomePage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')

@@ -1,13 +1,11 @@
-steps:
-1- props
-2- hooks
-3- axios
+ai ==> develop
 
 
-what to learn ?
-git, github, git action, vercel, cicd
+ai + vscode > Ade: agentic develpment envo
+codebase, edit, terminal, debug, ...
 
+cursor, qoder, windsurf, kilocode, opencode, 
+ai model
 
-componenet > TopBar.jsx --> main
+9router ==> source > 
 
-ProductCard.jsx ==> name, price, description

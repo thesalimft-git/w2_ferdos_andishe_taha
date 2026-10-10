@@ -10,31 +10,47 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
+import { Star, Phone, Pin } from "lucide-react"
 import type { RestaurantType } from "@/pages/HomePage"
+import { Link } from "react-router-dom"
 
 export function RestaurantsCard({restaurant}: {restaurant: RestaurantType}) {
   return (
     <Card className="relative mx-auto w-full max-w-sm pt-0">
-      <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
+      <div className="absolute inset-0 z-30 aspect-video" />
       <img
         src="https://avatar.vercel.sh/shadcn1"
         alt="Event cover"
-        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+        className="relative z-20 aspect-video w-full object-cover"
       />
       <CardHeader>
         <CardAction>
-          <Badge variant="secondary">Featured</Badge>
+          <Badge variant="secondary">
+            {Array.from({ length: Math.round(restaurant.rank) }, (_, i) => (
+              <Star key={i} />
+            ))}
+            {restaurant.rank}
+          </Badge>
         </CardAction>
         <CardTitle>
-            {restaurant.name}
+            {restaurant.label}
         </CardTitle>
-        <CardDescription>
-          A practical talk on component APIs, accessibility, and shipping
-          faster.
+        <CardDescription className="flex items-center gap-2 text-xs">
+          <Phone size={14}/>
+          {restaurant.phone}
+        </CardDescription>
+        <CardDescription className="flex items-center gap-2 text-xs">
+          <Pin size={14}/>
+          {restaurant.address}
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button className="w-full">View Event</Button>
+        <Link 
+          className="w-full" 
+          to={`/product-list/${restaurant.id}`}
+        >
+          View Foods
+        </Link>
       </CardFooter>
     </Card>
   )
