@@ -1,11 +1,37 @@
-ai ==> develop
+react => css, html
+react => html, bootstap
+react => js, functional
+
+useState() => (variable) state manager
+useEffect() => axios, load, click, event
+
+useParam() => /product-list/:id<number>
+useParam() => /product-list/:id<string>
+useParam() => /product-list/:sfsd
+useParam() => /product-list/sadfs
+useParam() => /product-list/sadfsda
+useParam() => /product-list/sfdasdf
 
 
-ai + vscode > Ade: agentic develpment envo
-codebase, edit, terminal, debug, ...
+useParam() => /product-list/3
+useParam() => /product-list/5
+useParam() => /product-list/ali
 
-cursor, qoder, windsurf, kilocode, opencode, 
-ai model
+let params = useParam()
+log(params.id)
 
-9router ==> source > 
+
+/posts/:postId/comments/:commentId
+/posts/3/comments/434
+let params = useParam()
+log(params.postId)
+log(params.commentId)
+
+react router >
+app.js => routes, routes
+useParams()
+Link - to
+direct
+
+
 

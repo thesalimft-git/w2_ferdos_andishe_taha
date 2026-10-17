@@ -13,6 +13,7 @@ export function App() {
           <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/product-list/:restaurantId" element={<ProductListPage />} />
+              <Route path="/product-list/:restaurantId" element={<ProductListPage />} />
               
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/login" element={<LoginPage />} />
