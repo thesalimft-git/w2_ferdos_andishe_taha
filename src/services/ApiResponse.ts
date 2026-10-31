@@ -1,9 +1,38 @@
-// services/ApiResponse.ts
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios';
+const baseUrl = import.meta.env.VITE_BASE_URL;
 
-// let base_url = come from env file
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 
-function ApiAxiosRequest(path, method, data = {}) {
+
+
+async function ApiAxiosRequest<T = any>(
+  path: string,
+  method: Method = 'GET',
+  data: Record<string, any> = {}
+): Promise<AxiosResponse<T>> {
+  const config: AxiosRequestConfig = {
+    url: `${baseUrl}/${path}`,
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    // GET/DELETE use `params`, others use `data`
+    ...(method === 'GET' || method === 'DELETE'
+      ? { params: data }
+      : { data }),
+  };
+
+  // Attach token if it exists
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers = {
+      ...config.headers,
+      Authorization: token,
+    };
+  }
+
+  return axios(config);
 }
 
-export default
+export default ApiAxiosRequest;

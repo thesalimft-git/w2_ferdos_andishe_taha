@@ -1,37 +1,39 @@
-react => css, html
-react => html, bootstap
-react => js, functional
-
-useState() => (variable) state manager
-useEffect() => axios, load, click, event
-
-useParam() => /product-list/:id<number>
-useParam() => /product-list/:id<string>
-useParam() => /product-list/:sfsd
-useParam() => /product-list/sadfs
-useParam() => /product-list/sadfsda
-useParam() => /product-list/sfdasdf
+and , or
+19, hast
 
 
-useParam() => /product-list/3
-useParam() => /product-list/5
-useParam() => /product-list/ali
-
-let params = useParam()
-log(params.id)
+age < 18, is_studding = True
 
 
-/posts/:postId/comments/:commentId
-/posts/3/comments/434
-let params = useParam()
-log(params.postId)
-log(params.commentId)
+false or true ===> false
 
-react router >
-app.js => routes, routes
-useParams()
-Link - to
-direct
+
+sdsad && sdafs
+
+error && kajgsk;dfjglkd
+
+
+fasle and true
 
 
 
+true and false => false
+fasle and true => false
+fasle and fasle => false
+
+
+true or true
+
+true or false => True
+fasle or true => true
+fasle or fasle => false
+
+
+
+sdasd || asdasdf
+
+
+true && print
+
+
+fasle || sadfsdf

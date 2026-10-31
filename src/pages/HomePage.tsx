@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from 'axios'
 import { RestaurantsCard } from "@/partials/RestaurantsCard";
+import ApiAxiosRequest from "@/services/ApiResponse";
 
 export interface RestaurantType {
     id: number;
@@ -22,17 +23,24 @@ export default function HomePage() {
     const [restaurants, setRestaurants] = useState<RestaurantType[]>([])
 
     useEffect(() => {
-        axios.get('https://apionlinemenu.salicode.ir/api/v1/restaurants/')
-            .then(response => {
-                setRestaurants(response.data)
-                setLoading(false)
-            })
-            .catch(error => {
-                console.error(error);
-                setLoading(false)
-                setError(error)
-            });
+            ApiAxiosRequest('restaurants/', 'GET')
+                .then(response => {
+                    setRestaurants(response.data);
+                    setLoading(false);
+                })
+                .catch(error => {
+                    console.log('start')
+                    // TODO: how to show error message with axiosResponse
+                    console.error(error.toJSON());
+                    console.log('end')
+                    setError(error);
+                    setLoading(false);
+                });
+                
+
     }, [])
+
+
 
     if (loading) {
         return <div>laoding ...</div>
