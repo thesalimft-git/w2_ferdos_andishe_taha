@@ -16,7 +16,7 @@ import { Link } from "react-router-dom"
 
 export function RestaurantsCard({restaurant}: {restaurant: RestaurantType}) {
   return (
-    <Card className="relative mx-auto w-full max-w-sm pt-0">
+    <Card className="relative mx-auto w-full pt-0">
       <div className="absolute inset-0 z-30 aspect-video" />
       <img
         src="https://avatar.vercel.sh/shadcn1"

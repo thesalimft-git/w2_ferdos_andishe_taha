@@ -36,10 +36,8 @@ export default function HomePage() {
                     setError(error);
                     setLoading(false);
                 });
-                
-
     }, [])
-
+   
 
 
     if (loading) {
