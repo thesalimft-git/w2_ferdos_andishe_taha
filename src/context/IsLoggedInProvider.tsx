@@ -5,9 +5,8 @@ export default function IsLoggedInProvider({ children }: { children: React.React
     
     const [isLoggedIn, setIsLoggedIn] = useState(
         !!localStorage.getItem('token')
-    ) 
-
-
+    )
+    
     return (
         <IsLoggedIn.Provider value={{ isLoggedIn, setIsLoggedIn }}>
             {children}
