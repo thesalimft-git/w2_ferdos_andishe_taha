@@ -1,9 +1,0 @@
-restaurant 
-
-context manager
-
-
-list rest
-detail res /3
-detail res /4
-1, 2, 3, 4

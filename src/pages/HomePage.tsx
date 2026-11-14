@@ -23,19 +23,19 @@ export default function HomePage() {
     const [restaurants, setRestaurants] = useState<RestaurantType[]>([])
 
     useEffect(() => {
-            ApiAxiosRequest('restaurants/', 'GET')
-                .then(response => {
-                    setRestaurants(response.data);
-                    setLoading(false);
-                })
-                .catch(error => {
-                    console.log('start')
-                    // TODO: how to show error message with axiosResponse
-                    console.error(error.toJSON());
-                    console.log('end')
-                    setError(error);
-                    setLoading(false);
-                });
+        ApiAxiosRequest('restaurants/', 'GET')
+            .then(response => {
+                setRestaurants(response.data);
+                setLoading(false);
+            })
+            .catch(error => {
+                console.log('start')
+                // TODO: how to show error message with axiosResponse
+                console.error(error.toJSON());
+                console.log('end')
+                setError(error);
+                setLoading(false);
+            });
     }, [])
    
 
