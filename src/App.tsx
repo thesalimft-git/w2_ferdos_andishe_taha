@@ -6,6 +6,7 @@ import RegisterPage from "./pages/RegisterPage"
 import HomePage from "./pages/HomePage"
 import ProductListPage from "./pages/ProductListPage"
 import IsLoggedInProvider from "./context/IsLoggedInProvider"
+import ProfilePage from "./pages/ProfilePage"
 
 export function App() {
   return (
@@ -13,12 +14,17 @@ export function App() {
       <IsLoggedInProvider>
         <Layout>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/product-list/:restaurantId/?order=price" element={<ProductListPage />} />
-
+            
+            {/* private */}
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/login" element={<LoginPage />} />
+
+            {/* public */}
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/product-list/:restaurantId/?order=price" element={<ProductListPage />} />
+            <Route path="/" element={<HomePage />} />
+
           </Routes>
         </Layout>
       </IsLoggedInProvider>
