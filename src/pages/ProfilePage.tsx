@@ -7,15 +7,8 @@ import {
     Field,
     FieldLabel,
 } from "@/components/ui/field"
+import type { ProfileType } from '@/services/types'
 
-
-export interface ProfileType {
-    username: string;
-    first_name: string;
-    last_name: string;
-    email: string;
-    mobile: string;
-}
 
 
 

@@ -3,6 +3,8 @@ import { useContext, useState, useEffect } from 'react'
 import IsLoggedIn from '@/context/IsLoggedIn'
 import ApiAxiosRequest from "@/services/ApiResponse"
 import { Link } from "react-router-dom"
+import { Button } from "@/components/ui/button"
+import { logout } from "@/services/Auth"
 
 
 export default function Topbar() {
@@ -11,7 +13,11 @@ export default function Topbar() {
   const [error, setError] = useState('')
 
   const context = useContext(IsLoggedIn)
-  console.log(context);
+
+  function perform_logout() {
+    logout()
+    window.location.href = '/login';    
+  }
   
   useEffect(() => {
     ApiAxiosRequest('profile/', 'GET')
@@ -28,6 +34,9 @@ export default function Topbar() {
 
   return (
     <div className="fixed top-0 w-full p-4 flex justify-end">
+        <Button variant='destructive' onClick={()=>{perform_logout()}}>
+          Logout
+        </Button>
         <Link to='/profile'>
           {profile &&
             <span>

@@ -1,20 +1,8 @@
 import { useEffect, useState } from "react"
-import axios from 'axios'
 import { RestaurantsCard } from "@/partials/RestaurantsCard";
 import ApiAxiosRequest from "@/services/ApiResponse";
+import type { RestaurantType } from "@/services/types";
 
-export interface RestaurantType {
-    id: number;
-    name: string;
-    label: string;
-    phone: string;
-    address: string;
-    logo: string;
-    rank: number;
-    is_active: boolean;
-    created_date: string;
-    updated_date: string;
-}
 
 
 export default function HomePage() {

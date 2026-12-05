@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { useState } from "react"
 import axios from 'axios'
+import { set_token } from "@/services/Auth"
 
 export function LoginForm({
   className,
@@ -30,8 +31,6 @@ export function LoginForm({
 
   function handleLogin(event: React.MouseEvent<HTMLButtonElement>) {
     event.preventDefault() 
-    console.log(username, password);
-    
     setLoading(true)
     setError('')
 
@@ -42,8 +41,8 @@ export function LoginForm({
     })
 
       .then(response => {
-          console.log(response.data);
-          localStorage.setItem('token', `Token ${response.data.token}`);
+          set_token(response.data.token)
+          window.location.href = '/';  
           setLoading(false)
       })
       .catch(error => {
