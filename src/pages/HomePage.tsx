@@ -17,10 +17,6 @@ export default function HomePage() {
                 setLoading(false);
             })
             .catch(error => {
-                console.log('start')
-                // TODO: how to show error message with axiosResponse
-                console.error(error.toJSON());
-                console.log('end')
                 setError(error);
                 setLoading(false);
             });
@@ -44,8 +40,6 @@ export default function HomePage() {
                     </div>
                 )
             })}
-
         </div>
-
     )
 }
