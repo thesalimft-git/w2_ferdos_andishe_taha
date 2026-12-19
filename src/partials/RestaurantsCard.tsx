@@ -1,6 +1,5 @@
 // RestaurantsCard.tsx
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
@@ -11,12 +10,18 @@ import {
 } from "@/components/ui/card"
 
 import { Star, Phone, Pin } from "lucide-react"
-import type { RestaurantType } from "@/pages/HomePage"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import type { RestaurantType } from "@/services/types";
 
 export function RestaurantsCard({restaurant}: {restaurant: RestaurantType}) {
+  const navigate = useNavigate()
+
+  function navigateRestaurantMenu() {
+    navigate(`/product-list/${restaurant.id}`);
+  }
+  
   return (
-    <Card className="relative mx-auto w-full pt-0">
+    <Card className="relative mx-auto w-full pt-0" onClick={()=>{ navigateRestaurantMenu() }}>
       <div className="absolute inset-0 z-30 aspect-video" />
       <img
         src="https://avatar.vercel.sh/shadcn1"

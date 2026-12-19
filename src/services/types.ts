@@ -42,3 +42,10 @@ export interface RestaurantMenuType {
     restaurant:  RestaurantType;
     categories: CategoryType[];  
 }
+
+
+
+export interface ProfileType {
+    first_name: string;
+    last_name: string;
+}

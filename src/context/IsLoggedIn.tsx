@@ -5,6 +5,9 @@ type IsLoggedInType = {
     setIsLoggedIn: (value: boolean) => void
 }
 
-const IsLoggedIn = createContext<IsLoggedInType | null>(null)
+const IsLoggedIn = createContext<IsLoggedInType>({
+    isLoggedIn: false,
+    setIsLoggedIn: () => {},
+})
 
 export default IsLoggedIn
